@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        input {
+            width: 200px;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        button {
+            width: 40px;
+            height: 40px;
+            font-size: 1.2em;
+            margin: 2px;
+        }
+        #result {
+            margin-top: 10px;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simple Calculator</h1>
+    <input type="text" id="expression" placeholder="Enter expression" />
+    <br />
+    <button onclick="appendToExpression('7')">7</button>
+    <button onclick="appendToExpression('8')">8</button>
+    <button onclick="appendToExpression('9')">9</button>
+    <button onclick="appendToExpression('/')">/</button>
+    <br />
+    <button onclick="appendToExpression('4')">4</button>
+    <button onclick="appendToExpression('5')">5</button>
+    <button onclick="appendToExpression('6')">6</button>
+    <button onclick="appendToExpression('*')">*</button>
+    <br />
+    <button onclick="appendToExpression('1')">1</button>
+    <button onclick="appendToExpression('2')">2</button>
+    <button onclick="appendToExpression('3')">3</button>
+    <button onclick="appendToExpression('-')">-</button>
+    <br />
+    <button onclick="appendToExpression('0')">0</button>
+    <button onclick="appendToExpression('.')">.</button>
+    <button onclick="calculateResult()">=</button>
+    <button onclick="appendToExpression('+')">+</button>
+    <br />
+    <div id="result"></div>
+
+    <script>
+        function appendToExpression(value) {
+            document.getElementById('expression').value += value;
+        }
+
+        function calculateResult() {
+            const expression = document.getElementById('expression').value;
+            try {
+                const result = eval(expression);
+                document.getElementById('result').innerText = result;
+            } catch (error) {
+                document.getElementById('result').innerText = "Error";
+            }
+        }
+    </script>
+</body>
+</html>
